@@ -72,33 +72,36 @@ public class SSN {
             // born in 1900's and 2000.
             String century = null;
             switch (ssn.charAt(CENTURY_CHAR_INDEX)) {
-            case '+':
-               century = "18";
-               break;
-            case '-':
-            case 'Y':
-            case 'X':
-            case 'W':
-            case 'V':
-            case 'U':      
-               century = "19";
-               break;
-            case 'A':
-            case 'B':
-            case 'C':
-            case 'D':
-            case 'E':
-            case 'F':
-               century = "20";
-               break;
-            default:
-               break;
+               case '+':
+                  century = "18";
+                  break;
+               case '-':
+               case 'Y':
+               case 'X':
+               case 'W':
+               case 'V':
+               case 'U':
+                  century = "19";
+                  break;
+               case 'A':
+               case 'B':
+               case 'C':
+               case 'D':
+               case 'E':
+               case 'F':
+                  century = "20";
+                  break;
+               default:
+                  break;
             }
             if (null != century) {
                // String had correct separator indicating century of date of birth; one of
                // those allowed before ("+-A") and the new ones taken into use in 2023.
                String personNumberString = ssn.substring(PERSON_CODE_INDEX_START,
                      PERSON_CODE_INDEX_START + PERSON_CODE_LENGTH);
+               if (!personNumberString.matches("[0-9]+")) {
+                  return Result.INVALID_SSN;
+               }
                // Next checking the three digit number after the century separator.
                Integer personNumber = Integer.parseInt(personNumberString);
                if (personNumber > 0) {
